@@ -1,4 +1,13 @@
-# View as AI Calibration Site
+# View as AI Website and Archived Calibration Site
+
+The live build now serves the three-page Alder & Form indexing study from `studio/`.
+Read `studio/README.md` and `studio/study/README.md` before changing it. Keep the natural public
+copy separate from the private case map, and preserve unique probe phrases across all three pages.
+The user explicitly requested this realistic website to study search retrieval after indexing.
+
+The older instructions below govern the archived fixture corpus in `src/`, `capture/`, and
+`captures/`. Its source and evidence remain available; `archive/README.md` documents recovery.
+The default `npm run build` builds the studio. `npm run build:archive` builds the older static corpus.
 
 Read `wiki/AGENTS.md` before making substantial changes to this package.
 

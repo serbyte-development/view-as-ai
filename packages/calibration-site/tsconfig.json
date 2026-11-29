@@ -9,5 +9,13 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["api/**/*.ts", "middleware.ts", "src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts"]
+  "include": [
+    "archive/api/**/*.ts",
+    "middleware.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "scripts/**/*.ts",
+    "studio/**/*.ts",
+    "studio/**/*.tsx"
+  ]
 }

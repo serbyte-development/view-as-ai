@@ -40,6 +40,20 @@ jobs:
       - run: uv run ruff format --check src tests scripts
       - run: uv build
 
+  studio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@v10.2.0
+      - run: uv python install 3.13
+      - run: npm ci
+      - run: npm run check:studio --workspace @serbyte/view-as-ai-calibration-site
+      - run: npm run typecheck --workspace @serbyte/view-as-ai-calibration-site
+
   npm:
     runs-on: ubuntu-latest
     strategy:

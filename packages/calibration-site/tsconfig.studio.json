@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "outDir": ".studio-build",
+    "rootDir": "."
+  },
+  "include": ["studio/**/*.ts", "studio/**/*.tsx"]
+}

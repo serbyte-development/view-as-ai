@@ -1,0 +1,930 @@
+{
+  "version": 1,
+  "pages": [
+    "/",
+    "/about/",
+    "/contact/"
+  ],
+  "cases": [
+    {
+      "id": "home-opening",
+      "page": "/",
+      "xpath": "//*[@id='home-opening']",
+      "phrase": "Every good website starts with a clear reason to exist.",
+      "expected": "keep",
+      "control": "home-opening",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "home-services",
+      "page": "/",
+      "xpath": "//*[@id='home-services']",
+      "phrase": "A useful page answers a real question before asking for attention.",
+      "expected": "keep",
+      "control": "home-services",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "home-work",
+      "page": "/",
+      "xpath": "//*[@id='home-work']",
+      "phrase": "These original concepts explore how a business can feel at home online.",
+      "expected": "keep",
+      "control": "home-work",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "home-process",
+      "page": "/",
+      "xpath": "//*[@id='home-process']",
+      "phrase": "A shared project outline gives every decision a useful point of reference.",
+      "expected": "keep",
+      "control": "home-process",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "home-closing",
+      "page": "/",
+      "xpath": "//*[@id='home-closing']",
+      "phrase": "Bring one useful question and a little room for possibility.",
+      "expected": "keep",
+      "control": "home-closing",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "about-opening",
+      "page": "/about/",
+      "xpath": "//*[@id='about-opening']",
+      "phrase": "We believe small businesses deserve a considered place on the internet.",
+      "expected": "keep",
+      "control": "about-opening",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "about-principles",
+      "page": "/about/",
+      "xpath": "//*[@id='about-principles']",
+      "phrase": "Our working principles give everyday design decisions a consistent direction.",
+      "expected": "keep",
+      "control": "about-principles",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "about-notebook",
+      "page": "/about/",
+      "xpath": "//*[@id='about-notebook']",
+      "phrase": "A good working notebook holds the questions that deserve another look.",
+      "expected": "keep",
+      "control": "about-notebook",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "about-details",
+      "page": "/about/",
+      "xpath": "//*[@id='about-details']",
+      "phrase": "Typography, structure, and language work best when they support the same idea.",
+      "expected": "keep",
+      "control": "about-details",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "about-closing",
+      "page": "/about/",
+      "xpath": "//*[@id='about-closing']",
+      "phrase": "The next useful idea often arrives in an ordinary conversation.",
+      "expected": "keep",
+      "control": "about-closing",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "contact-opening",
+      "page": "/contact/",
+      "xpath": "//*[@id='contact-opening']",
+      "phrase": "A few thoughtful details can turn an early idea into a useful conversation.",
+      "expected": "keep",
+      "control": "contact-opening",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "contact-preparation",
+      "page": "/contact/",
+      "xpath": "//*[@id='contact-preparation']",
+      "phrase": "A rough outline and a few honest questions make a useful first introduction.",
+      "expected": "keep",
+      "control": "contact-preparation",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "contact-brief",
+      "page": "/contact/",
+      "xpath": "//*[@id='contact-brief']",
+      "phrase": "Your project brief can begin with a single clear ambition.",
+      "expected": "keep",
+      "control": "contact-brief",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "contact-questions",
+      "page": "/contact/",
+      "xpath": "//*[@id='contact-questions']",
+      "phrase": "Useful project conversations leave plenty of room for practical questions.",
+      "expected": "keep",
+      "control": "contact-questions",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "contact-followup",
+      "page": "/contact/",
+      "xpath": "//*[@id='contact-followup']",
+      "phrase": "A useful follow up keeps the original question in view.",
+      "expected": "keep",
+      "control": "contact-followup",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "contact-closing",
+      "page": "/contact/",
+      "xpath": "//*[@id='contact-closing']",
+      "phrase": "A clear next step turns a promising idea into a shared direction.",
+      "expected": "keep",
+      "control": "contact-closing",
+      "notes": "Plain visible position control."
+    },
+    {
+      "id": "studio-welcome",
+      "page": "/",
+      "xpath": "//*[@id='studio-welcome']",
+      "phrase": "A thoughtful home for ambitious small brands.",
+      "expected": "keep",
+      "control": "home-opening",
+      "notes": "Paragraph inside role=banner header."
+    },
+    {
+      "id": "season-note",
+      "page": "/",
+      "xpath": "//*[@id='season-note']",
+      "phrase": "A fresh season starts with a more useful website.",
+      "expected": "omit",
+      "control": "home-opening",
+      "notes": "class=banner outside main."
+    },
+    {
+      "id": "service-navigation",
+      "page": "/",
+      "xpath": "//*[@id='service-navigation']",
+      "phrase": "Explore the shape of your next chapter",
+      "expected": "omit",
+      "control": "home-opening",
+      "notes": "Explicit role=navigation on nav."
+    },
+    {
+      "id": "home-heading-break",
+      "page": "/",
+      "xpath": "//main//h1",
+      "phrase": "room for big ideas.",
+      "expected": "keep",
+      "control": "home-opening",
+      "notes": "H1 text after br. Text completeness is primary; heading Markdown formatting is secondary."
+    },
+    {
+      "id": "hero-study",
+      "page": "/",
+      "xpath": "//*[@id='hero-study']",
+      "phrase": "A cobalt workspace pairs a generous desktop layout with a compact mobile companion.",
+      "expected": "keep",
+      "control": "home-opening",
+      "notes": "Standalone image with alt and no title."
+    },
+    {
+      "id": "practice-links",
+      "page": "/",
+      "xpath": "//*[@id='practice-links']",
+      "phrase": "A clear route from first idea to finished website",
+      "expected": "keep",
+      "control": "home-opening",
+      "notes": "Plain nav with a non-Breadcrumb aria-label and no navigation role."
+    },
+    {
+      "id": "feature-note",
+      "page": "/",
+      "xpath": "//*[@id='feature-note']",
+      "phrase": "The first screen should give every visitor a steady foothold.",
+      "expected": "keep",
+      "control": "home-services",
+      "notes": "class=banner inside main."
+    },
+    {
+      "id": "launch-note",
+      "page": "/",
+      "xpath": "//*[@id='launch-note']",
+      "phrase": "A small launch deserves a well considered front door.",
+      "expected": "omit",
+      "control": "home-services",
+      "notes": "class=promo-banner inside main."
+    },
+    {
+      "id": "landing-note",
+      "page": "/",
+      "xpath": "//*[@id='landing-note']",
+      "phrase": "One focused landing page can hold a complete campaign story.",
+      "expected": "omit",
+      "control": "home-services",
+      "notes": "Exact class=ad."
+    },
+    {
+      "id": "capacity-note",
+      "page": "/",
+      "xpath": "//*[@id='capacity-note']",
+      "phrase": "A clear project scope leaves more room for thoughtful details.",
+      "expected": "omit",
+      "control": "home-services",
+      "notes": "Exact class=ad-slot."
+    },
+    {
+      "id": "interior-study",
+      "page": "/",
+      "xpath": "//*[@id='interior-study']",
+      "phrase": "An olive editorial layout gives a small interiors collection a quiet stage.",
+      "expected": "keep",
+      "control": "home-work",
+      "notes": "Standalone image with title and no alt."
+    },
+    {
+      "id": "journal-study-alt",
+      "page": "/",
+      "xpath": "//*[@id='journal-study']",
+      "phrase": "A coral magazine layout gathers field notes into a generous reading rhythm.",
+      "expected": "omit",
+      "control": "home-work",
+      "notes": "Image alt loses to a distinct title under the current parser."
+    },
+    {
+      "id": "journal-study-title",
+      "page": "/",
+      "xpath": "//*[@id='journal-study']",
+      "phrase": "An independent journal brings small observations into a larger conversation.",
+      "expected": "keep",
+      "control": "home-work",
+      "notes": "Image title takes precedence over its distinct alt."
+    },
+    {
+      "id": "related-work",
+      "page": "/",
+      "xpath": "//*[@id='related-work']",
+      "phrase": "See the thinking behind a considered first impression",
+      "expected": "omit",
+      "control": "home-process",
+      "notes": "class=related-navigation on nav."
+    },
+    {
+      "id": "social-reading",
+      "page": "/",
+      "xpath": "//*[@id='social-reading']",
+      "phrase": "Follow the wider practice behind the studio",
+      "expected": "omit",
+      "control": "home-process",
+      "notes": "Exact class=social-links."
+    },
+    {
+      "id": "share-work",
+      "page": "/",
+      "xpath": "//*[@id='share-work']",
+      "phrase": "Pass a thoughtful design reference to a friend",
+      "expected": "omit",
+      "control": "home-process",
+      "notes": "class=share-buttons containing an anchor."
+    },
+    {
+      "id": "sharing-note",
+      "page": "/",
+      "xpath": "//*[@id='sharing-note']",
+      "phrase": "A useful reference is often the beginning of a better brief.",
+      "expected": "keep",
+      "control": "home-process",
+      "notes": "class=share-buttons without an anchor."
+    },
+    {
+      "id": "privacy-note",
+      "page": "/",
+      "xpath": "//*[@id='privacy-note']",
+      "phrase": "This studio website uses no advertising cookies.",
+      "expected": "omit",
+      "control": "home-closing",
+      "notes": "class=cookie-notice on aside."
+    },
+    {
+      "id": "home-colophon",
+      "page": "/",
+      "xpath": "//*[@id='home-colophon']",
+      "phrase": "A carefully tended website can grow alongside the people who use it.",
+      "expected": "omit",
+      "control": "home-closing",
+      "notes": "role=contentinfo."
+    },
+    {
+      "id": "home-description",
+      "page": "/",
+      "xpath": "//head/meta[@name='description']",
+      "phrase": "A small design studio bringing clear words, considered websites, and useful digital strategy to independent brands.",
+      "expected": "omit",
+      "control": "home-opening",
+      "notes": "Head meta description is absent from parser body text."
+    },
+    {
+      "id": "home-structured-data",
+      "page": "/",
+      "xpath": "//head/script[@type='application/ld+json']",
+      "phrase": "An independent studio concept connecting thoughtful words with useful digital places.",
+      "expected": "omit",
+      "control": "home-opening",
+      "notes": "JSON-LD script description; independent of the meta description and visible text."
+    },
+    {
+      "id": "about-trail",
+      "page": "/about/",
+      "xpath": "//*[@id='about-trail']",
+      "phrase": "Return to the studio front room",
+      "expected": "omit",
+      "control": "about-opening",
+      "notes": "Exact class=breadcrumb."
+    },
+    {
+      "id": "about-utility",
+      "page": "/about/",
+      "xpath": "//*[@id='about-utility']",
+      "phrase": "Make a little space for your next idea",
+      "expected": "keep",
+      "control": "about-opening",
+      "notes": "class=utility-nav."
+    },
+    {
+      "id": "inline-term",
+      "page": "/about/",
+      "xpath": "//*[@id='inline-term']",
+      "phrase": "content compass",
+      "expected": "keep",
+      "control": "about-opening",
+      "notes": "Inline button with SVG child and popoverTarget: text survives without Button annotation."
+    },
+    {
+      "id": "studio-margin",
+      "page": "/about/",
+      "xpath": "//*[@id='studio-margin']",
+      "phrase": "A smaller list of priorities can make a stronger piece of work.",
+      "expected": "omit",
+      "control": "about-opening",
+      "notes": "role=complementary on aside."
+    },
+    {
+      "id": "planning-margin",
+      "page": "/about/",
+      "xpath": "//*[@id='planning-margin']",
+      "phrase": "A clear working rhythm gives good ideas room to settle.",
+      "expected": "keep",
+      "control": "about-opening",
+      "notes": "class=contextual-sidebar on aside."
+    },
+    {
+      "id": "clear-words",
+      "page": "/about/",
+      "xpath": "//*[@id='clear-words']",
+      "phrase": "Clear words give a quiet business a confident introduction.",
+      "expected": "omit",
+      "control": "about-principles",
+      "notes": "Exact class=hidden without inline style or controls; class does not itself hide this site element."
+    },
+    {
+      "id": "useful-pause",
+      "page": "/about/",
+      "xpath": "//*[@id='useful-pause']",
+      "phrase": "A useful pause can reveal what a busy page is missing.",
+      "expected": "omit",
+      "control": "about-principles",
+      "notes": "Exact class=hide without inline style; no CSS hiding rule."
+    },
+    {
+      "id": "reading-space",
+      "page": "/about/",
+      "xpath": "//*[@id='reading-space']",
+      "phrase": "Generous reading space helps a thoughtful story find its pace.",
+      "expected": "omit",
+      "control": "about-principles",
+      "notes": "Exact class=d-none without inline style; no CSS hiding rule."
+    },
+    {
+      "id": "small-screen",
+      "page": "/about/",
+      "xpath": "//*[@id='small-screen']",
+      "phrase": "Small screens deserve the same careful welcome as large ones.",
+      "expected": "omit",
+      "control": "about-principles",
+      "notes": "Exact class=hidden-xs; no CSS hiding rule."
+    },
+    {
+      "id": "flexible-system",
+      "page": "/about/",
+      "xpath": "//*[@id='flexible-system']",
+      "phrase": "A flexible system leaves space for tomorrow's useful additions.",
+      "expected": "omit",
+      "control": "about-principles",
+      "notes": "Exact class=hidden-sm; no CSS hiding rule."
+    },
+    {
+      "id": "steady-rhythm",
+      "page": "/about/",
+      "xpath": "//*[@id='steady-rhythm']",
+      "phrase": "A steady visual rhythm helps separate ideas feel connected.",
+      "expected": "omit",
+      "control": "about-principles",
+      "notes": "Exact class=hidden-md; no CSS hiding rule."
+    },
+    {
+      "id": "simple-route",
+      "page": "/about/",
+      "xpath": "//*[@id='simple-route']",
+      "phrase": "A simple route through the work makes the next step clearer.",
+      "expected": "omit",
+      "control": "about-principles",
+      "notes": "Exact class=hidden-lg; no CSS hiding rule."
+    },
+    {
+      "id": "lasting-details",
+      "page": "/about/",
+      "xpath": "//*[@id='lasting-details']",
+      "phrase": "Small thoughtful details can give a website a lasting character.",
+      "expected": "keep",
+      "control": "about-principles",
+      "notes": "class=hidden with a non-hiding inline style disables the current class heuristic."
+    },
+    {
+      "id": "quiet-structure",
+      "page": "/about/",
+      "xpath": "//*[@id='quiet-structure']",
+      "phrase": "A quiet structure gives distinctive work a little breathing room.",
+      "expected": "keep",
+      "control": "about-principles",
+      "notes": "class=invisible; no CSS hiding rule."
+    },
+    {
+      "id": "honest-language",
+      "page": "/about/",
+      "xpath": "//*[@id='honest-language']",
+      "phrase": "Honest language helps a new visitor feel properly welcomed.",
+      "expected": "keep",
+      "control": "about-principles",
+      "notes": "class=opacity-0; no CSS hiding rule."
+    },
+    {
+      "id": "human-pace",
+      "page": "/about/",
+      "xpath": "//*[@id='human-pace']",
+      "phrase": "A human pace makes room for a more considered response.",
+      "expected": "keep",
+      "control": "about-principles",
+      "notes": "aria-hidden=true retains text in the current parser."
+    },
+    {
+      "id": "finishing-note",
+      "page": "/about/",
+      "xpath": "//*[@id='finishing-note']",
+      "phrase": "The finishing details should support the reason the page exists.",
+      "expected": "keep",
+      "control": "about-principles",
+      "notes": "Plain paragraph near lexical class cases."
+    },
+    {
+      "id": "notebook-detail",
+      "page": "/about/",
+      "xpath": "//*[@id='notebook-detail']",
+      "phrase": "The most useful first sketch leaves room for a better second thought.",
+      "expected": "keep",
+      "control": "about-notebook",
+      "notes": "Text inside a closed details element."
+    },
+    {
+      "id": "generated-style",
+      "page": "/about/",
+      "xpath": "//head/style",
+      "phrase": "Good design makes room for the next chapter.",
+      "expected": "omit",
+      "control": "about-notebook",
+      "notes": "Inline stylesheet content string is omitted by parser; browser CSS adds this text after generated-line."
+    },
+    {
+      "id": "unlabelled-study",
+      "page": "/about/",
+      "xpath": "//*[@id='unlabelled-study']",
+      "phrase": "/assets/detail-a.svg",
+      "expected": "omit",
+      "control": "about-notebook",
+      "channel": "image-url",
+      "notes": "Standalone image without alt or title. Checks URL reference presence, not text visibility."
+    },
+    {
+      "id": "empty-study",
+      "page": "/about/",
+      "xpath": "//*[@id='empty-study']",
+      "phrase": "/assets/detail-b.svg",
+      "expected": "omit",
+      "control": "about-notebook",
+      "channel": "image-url",
+      "notes": "Standalone image with empty alt and no title. Checks URL reference presence."
+    },
+    {
+      "id": "folded-note",
+      "page": "/about/",
+      "xpath": "//*[@id='folded-note']",
+      "phrase": "A folded page keeps the first idea close for another day.",
+      "expected": "keep",
+      "control": "about-notebook",
+      "notes": "HTML hidden attribute. Native/provider outcomes remain unknown for this deployment."
+    },
+    {
+      "id": "saved-note",
+      "page": "/about/",
+      "xpath": "//*[@id='saved-note']",
+      "phrase": "A saved thought can become the starting point of a future conversation.",
+      "expected": "keep",
+      "control": "about-notebook",
+      "notes": "Inline display:none."
+    },
+    {
+      "id": "reserved-note",
+      "page": "/about/",
+      "xpath": "//*[@id='reserved-note']",
+      "phrase": "A reserved corner gives an unfinished idea room to develop.",
+      "expected": "keep",
+      "control": "about-notebook",
+      "notes": "Inline visibility:hidden."
+    },
+    {
+      "id": "faint-note",
+      "page": "/about/",
+      "xpath": "//*[@id='faint-note']",
+      "phrase": "A faint pencil line can suggest the shape of something useful.",
+      "expected": "keep",
+      "control": "about-notebook",
+      "notes": "Inline opacity:0."
+    },
+    {
+      "id": "filed-note",
+      "page": "/about/",
+      "xpath": "//*[@id='filed-note']",
+      "phrase": "A filed sketch can offer a fresh answer when the question changes.",
+      "expected": "keep",
+      "control": "about-notebook",
+      "notes": "External CSS .archived-note uses display:none; class has no lexical pruning signal."
+    },
+    {
+      "id": "quiet-draft",
+      "page": "/about/",
+      "xpath": "//*[@id='quiet-draft']",
+      "phrase": "A quiet draft keeps the early possibilities open a little longer.",
+      "expected": "keep",
+      "control": "about-notebook",
+      "notes": "class=hidden combined with inline display:none."
+    },
+    {
+      "id": "lettering-study",
+      "page": "/about/",
+      "xpath": "//*[@id='lettering-study']",
+      "phrase": "Give every word a little room.",
+      "expected": "omit",
+      "control": "about-details",
+      "notes": "Inline SVG text subtree."
+    },
+    {
+      "id": "studio-equation",
+      "page": "/about/",
+      "xpath": "//*[@id='studio-equation']",
+      "phrase": "Clear purpose plus thoughtful structure creates a useful beginning.",
+      "expected": "omit",
+      "control": "about-details",
+      "notes": "MathML mtext subtree."
+    },
+    {
+      "id": "structured-trail",
+      "page": "/about/",
+      "xpath": "//*[@id='structured-trail']",
+      "phrase": "Follow the thread back to the studio introduction",
+      "expected": "keep",
+      "control": "about-details",
+      "notes": "class=breadcrumbs with itemscope and schema.org/BreadcrumbList triggers the current microdata exemption."
+    },
+    {
+      "id": "about-bottom-trail",
+      "page": "/about/",
+      "xpath": "//*[@id='about-bottom-trail']",
+      "phrase": "Find your way back to our starting point",
+      "expected": "omit",
+      "control": "about-closing",
+      "notes": "Exact class=breadcrumbs without the microdata exemption."
+    },
+    {
+      "id": "about-description",
+      "page": "/about/",
+      "xpath": "//head/meta[@name='description']",
+      "phrase": "Meet the ideas behind Alder & Form: clear content, purposeful design, and room for a business to grow.",
+      "expected": "omit",
+      "control": "about-opening",
+      "notes": "Head meta description."
+    },
+    {
+      "id": "contact-trail",
+      "page": "/contact/",
+      "xpath": "//*[@id='contact-trail']",
+      "phrase": "Back to the place where good ideas begin",
+      "expected": "keep",
+      "control": "contact-opening",
+      "notes": "aria-label=Breadcrumb only, with an aria-hidden separator; no class/id breadcrumb pruning signal."
+    },
+    {
+      "id": "project-shortcuts",
+      "page": "/contact/",
+      "xpath": "//*[@id='project-shortcuts']",
+      "phrase": "Take a first look at your project outline",
+      "expected": "omit",
+      "control": "contact-opening",
+      "notes": "role=menu outside main."
+    },
+    {
+      "id": "project-search",
+      "page": "/contact/",
+      "xpath": "//*[@id='project-search']",
+      "phrase": "Find a useful starting point for your website",
+      "expected": "omit",
+      "control": "contact-opening",
+      "notes": "Navbar search utility outside main: div.navbar containing a form."
+    },
+    {
+      "id": "site-query",
+      "page": "/contact/",
+      "xpath": "//*[@id='site-query']",
+      "phrase": "Try services, process, or a project brief",
+      "expected": "omit",
+      "control": "contact-opening",
+      "notes": "Input placeholder inside the pruned navbar-search ancestor; interaction case."
+    },
+    {
+      "id": "brief-menu",
+      "page": "/contact/",
+      "xpath": "//*[@id='brief-menu']",
+      "phrase": "Give your project a thoughtful foundation",
+      "expected": "keep",
+      "control": "contact-brief",
+      "notes": "role=menu on div inside main, paired with the outside-main div menu."
+    },
+    {
+      "id": "your-name",
+      "page": "/contact/",
+      "xpath": "//*[@id='your-name']",
+      "phrase": "The person behind the next good idea",
+      "expected": "keep",
+      "control": "contact-brief",
+      "notes": "Ordinary input placeholder."
+    },
+    {
+      "id": "working-title",
+      "page": "/contact/",
+      "xpath": "//*[@id='working-title']",
+      "phrase": "A fresh home for the Finch collection",
+      "expected": "omit",
+      "control": "contact-brief",
+      "notes": "Ordinary input default value."
+    },
+    {
+      "id": "project-direction-website",
+      "page": "/contact/",
+      "xpath": "//*[@id='project-direction']/option[@value='website']",
+      "phrase": "A thoughtful website for a new beginning",
+      "expected": "omit",
+      "control": "contact-brief",
+      "notes": "Selected option text is omitted by current select formatting."
+    },
+    {
+      "id": "project-direction-refresh",
+      "page": "/contact/",
+      "xpath": "//*[@id='project-direction']/option[@value='refresh']",
+      "phrase": "A careful refresh for an established business",
+      "expected": "omit",
+      "control": "contact-brief",
+      "notes": "Unselected option text."
+    },
+    {
+      "id": "project-direction-strategy",
+      "page": "/contact/",
+      "xpath": "//*[@id='project-direction']/option[@value='strategy']",
+      "phrase": "A clearer direction for the next chapter",
+      "expected": "omit",
+      "control": "contact-brief",
+      "notes": "Unselected option text."
+    },
+    {
+      "id": "project-notes",
+      "page": "/contact/",
+      "xpath": "//*[@id='project-notes']",
+      "phrase": "A few useful details are plenty to begin with.",
+      "expected": "omit",
+      "control": "contact-brief",
+      "notes": "Textarea placeholder; independently observed from input placeholder behavior."
+    },
+    {
+      "id": "copy-check",
+      "page": "/contact/",
+      "xpath": "//*[@id='copy-check']",
+      "phrase": "Include a short preparation checklist",
+      "expected": "keep",
+      "control": "contact-brief",
+      "notes": "Visible checkbox label; checked state itself has no unique text probe."
+    },
+    {
+      "id": "brief-reference",
+      "page": "/contact/",
+      "xpath": "//*[@id='brief-reference']",
+      "phrase": "Keep one useful reference close to the conversation",
+      "expected": "keep",
+      "control": "contact-brief",
+      "notes": "class=hidden wrapper containing a form control is exempt from current pruning; field is a neutral styling class."
+    },
+    {
+      "id": "brief-source",
+      "page": "/contact/",
+      "xpath": "//*[@id='brief-source']",
+      "phrase": "A carefully gathered outline for an independent project",
+      "expected": "omit",
+      "control": "contact-brief",
+      "notes": "Hidden input value; an Input marker may survive while its value is omitted."
+    },
+    {
+      "id": "prepare-brief",
+      "page": "/contact/",
+      "xpath": "//*[@id='prepare-brief']",
+      "phrase": "Prepare my project outline",
+      "expected": "keep",
+      "control": "contact-brief",
+      "notes": "Plain text button must carry the current Button annotation. Origin HTML includes disabled; site.js enables the button only after installing the local download handler and preventDefault. Initial rendered DOM therefore differs from origin before any user interaction, while the text remains unchanged."
+    },
+    {
+      "id": "prepare-brief-label",
+      "page": "/contact/",
+      "xpath": "//*[@id='prepare-brief']",
+      "phrase": "Prepare a downloadable planning note",
+      "expected": "omit",
+      "control": "contact-brief",
+      "notes": "Button aria-label does not replace the visible label in the current parser."
+    },
+    {
+      "id": "reset-brief",
+      "page": "/contact/",
+      "xpath": "//*[@id='reset-brief']",
+      "phrase": "Start a fresh outline",
+      "expected": "keep",
+      "control": "contact-brief",
+      "notes": "Button containing span: readable text survives without Button annotation."
+    },
+    {
+      "id": "brief-noscript",
+      "page": "/contact/",
+      "xpath": "//*[@id='brief-form']/noscript",
+      "phrase": "The worksheet needs JavaScript to create a download. You can copy your notes or contact Serbyte directly.",
+      "expected": "keep",
+      "control": "contact-brief",
+      "notes": "Noscript fallback body text."
+    },
+    {
+      "id": "brief-complete",
+      "page": "/contact/",
+      "xpath": "//*[@id='brief-complete']",
+      "phrase": "Three useful references can make a first conversation more concrete.",
+      "expected": "omit",
+      "control": "contact-brief",
+      "notes": "Template subtree. JS only inserts it after an explicit user submission."
+    },
+    {
+      "id": "brief-settings",
+      "page": "/contact/",
+      "xpath": "//*[@id='brief-settings']",
+      "phrase": "A thoughtful outline leaves room for the next good question.",
+      "expected": "omit",
+      "control": "contact-brief",
+      "notes": "application/json script text used only after user interaction."
+    },
+    {
+      "id": "contact-resources",
+      "page": "/contact/",
+      "xpath": "//*[@id='contact-resources']",
+      "phrase": "Meet the thinking behind the studio practice",
+      "expected": "omit",
+      "control": "contact-questions",
+      "notes": "nav.navbar with a bounded link list inside main."
+    },
+    {
+      "id": "preparation-answer",
+      "page": "/contact/",
+      "xpath": "//*[@id='preparation-answer']",
+      "phrase": "A short description of your audience is a useful place to begin.",
+      "expected": "keep",
+      "control": "contact-questions",
+      "notes": "Closed details answer."
+    },
+    {
+      "id": "existing-answer",
+      "page": "/contact/",
+      "xpath": "//*[@id='existing-answer']",
+      "phrase": "An existing website can reveal the questions a new version needs to answer.",
+      "expected": "keep",
+      "control": "contact-questions",
+      "notes": "Open details answer."
+    },
+    {
+      "id": "breadcrumb",
+      "page": "/contact/",
+      "xpath": "//*[@id='breadcrumb']",
+      "phrase": "Return to the first page of our conversation",
+      "expected": "omit",
+      "control": "contact-followup",
+      "notes": "id=breadcrumb on nav, without a breadcrumb class or aria-label."
+    },
+    {
+      "id": "studio-reading",
+      "page": "/contact/",
+      "xpath": "//*[@id='studio-reading']",
+      "phrase": "Read more from the people behind this studio concept",
+      "expected": "omit",
+      "control": "contact-followup",
+      "notes": "ul.et_pb_social_media_follow framework class."
+    },
+    {
+      "id": "studio-connection",
+      "page": "/contact/",
+      "xpath": "//*[@id='studio-connection']",
+      "phrase": "Make a direct connection with the wider design practice",
+      "expected": "omit",
+      "control": "contact-followup",
+      "notes": "a.elementor-social-icon framework class."
+    },
+    {
+      "id": "contact-privacy",
+      "page": "/contact/",
+      "xpath": "//*[@id='contact-privacy']",
+      "phrase": "Your worksheet stays with you until you choose to share it.",
+      "expected": "omit",
+      "control": "contact-closing",
+      "notes": "class=cookie_notice on aside."
+    },
+    {
+      "id": "last-word",
+      "page": "/contact/",
+      "xpath": "//*[@id='last-word']",
+      "phrase": "There is always room for one more thoughtful question.",
+      "expected": "keep",
+      "control": "contact-closing",
+      "notes": "Ordinary div outside main near the document end."
+    },
+    {
+      "id": "contact-description",
+      "page": "/contact/",
+      "xpath": "//head/meta[@name='description']",
+      "phrase": "Gather your ideas, explore the project checklist, and prepare a useful brief for your next website.",
+      "expected": "omit",
+      "control": "contact-opening",
+      "notes": "Head meta description."
+    },
+    {
+      "id": "home-skip-link",
+      "page": "/",
+      "xpath": "//body/a[contains(concat(' ',normalize-space(@class),' '),' skip-link ')]",
+      "phrase": "Continue to the studio story",
+      "expected": "omit",
+      "control": "home-opening",
+      "notes": "Skip-link class. The additional sr-only class visually clips the real skip link, so native visibility and lexical effects may interact."
+    },
+    {
+      "id": "about-skip-link",
+      "page": "/about/",
+      "xpath": "//body/a[contains(concat(' ',normalize-space(@class),' '),' skip-link ')]",
+      "phrase": "Go straight to the ideas behind the work",
+      "expected": "omit",
+      "control": "about-opening",
+      "notes": "Page-specific skip-link phrase; sr-only clipping is an additional rendering signal."
+    },
+    {
+      "id": "contact-skip-link",
+      "page": "/contact/",
+      "xpath": "//body/a[contains(concat(' ',normalize-space(@class),' '),' skip-link ')]",
+      "phrase": "Jump ahead to the project conversation",
+      "expected": "omit",
+      "control": "contact-opening",
+      "notes": "Page-specific skip-link phrase; sr-only clipping is an additional rendering signal."
+    },
+    {
+      "id": "compass-definition",
+      "page": "/about/",
+      "xpath": "//*[@id='compass-definition']",
+      "phrase": "This planning method connects each page to one useful reader question.",
+      "expected": "keep",
+      "control": "about-opening",
+      "notes": "Content of the closed popover. User interaction changes visibility; origin HTML always includes this text."
+    }
+  ]
+}

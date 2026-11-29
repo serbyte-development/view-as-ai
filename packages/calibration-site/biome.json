@@ -2,13 +2,18 @@
   "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
   "files": {
     "includes": [
-      "api/**/*",
+      "archive/api/**/*",
       "middleware.ts",
       "src/**/*",
+      "studio/Site.tsx",
+      "studio/build.tsx",
+      "studio/config.ts",
+      "studio/assets/**/*",
       "scripts/**/*",
       "package.json",
       "tsconfig.json",
       "tsconfig.build.json",
+      "tsconfig.studio.json",
       "vercel.json"
     ]
   },
@@ -32,7 +37,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/fixtures/**/*"],
+      "includes": ["src/fixtures/**/*", "studio/Site.tsx"],
       "linter": {
         "rules": {
           "a11y": {

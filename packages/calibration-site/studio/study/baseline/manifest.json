@@ -1,0 +1,550 @@
+{
+  "captured_at": "2026-11-29T07:33:41.841608+00:00",
+  "parser_version": "1.0.5",
+  "evidence": "synthetic-current-parser",
+  "native": "unknown",
+  "search": "unknown",
+  "origin": "https://view-as-ai.vercel.app",
+  "manifest_sha256": "5d7f44cf113bcd73e808898b75c886f8d95b44f4e15f5b408c7a5e39aa8cd60b",
+  "parser_sha256": "aee8271ebfbfa1bd18a2c5e4e5e56032a1706263030a0ec6f2bfb3696b4986b1",
+  "pruner_sha256": "b68511348683aeb4389d5691e8dc3b6618344af3b13f46b09e343c96bd21af5a",
+  "assets": {
+    "/assets/detail-a.svg": "0b36eab11f3910bbdf56c5fc0c71c17386d6424bcb02bcb594ec06858e76cd28",
+    "/assets/detail-b.svg": "7615dbba76a0e7f37e056d8d94c56ecf41921d6682f43f9bc2151d175e5b2f90",
+    "/assets/fieldwork.svg": "22c4a6c82dbee40ce224efb7a69321e2b36cada810a3a363560721dd5184f8a7",
+    "/assets/interiors.svg": "0b36eab11f3910bbdf56c5fc0c71c17386d6424bcb02bcb594ec06858e76cd28",
+    "/assets/journal.svg": "7615dbba76a0e7f37e056d8d94c56ecf41921d6682f43f9bc2151d175e5b2f90",
+    "/assets/mark.svg": "07e6a4d5223a959b2ef3ecb830df42a3999f00dec05f79d6780d1708b1eb7ff0",
+    "/assets/site.css": "fc84edb9c362557d27558de47dbf1d671e3fb5041c926bcbd399f98535205d33",
+    "/assets/site.js": "c3ff00ef603c89182d632cbbcbed169005bed0503cc93e15838b0c583ae2815d"
+  },
+  "pages": {
+    "/": {
+      "origin_sha256": "3de21f6a0f617b52b6742f6ebde8226904e6556bd23c2ceebb277f1e84307b2d",
+      "parser_sha256": "1d0db9b3dcb4c4743761bfa7fa6afd331f16f0717cc27d26255b587a97474e63",
+      "fetch": null
+    },
+    "/about/": {
+      "origin_sha256": "e5ebdefc0f63e7ae4155085a59b6d77f617f9ba70136c1ec6c235a9d6800e229",
+      "parser_sha256": "7ac6dc71b53297790b157b17b80eb89614c6b12b1272baeeb492d29dc07ecd45",
+      "fetch": null
+    },
+    "/contact/": {
+      "origin_sha256": "fde15ef4f95db50b31f1048a72cfa0291ca4a9ba95424a782a318eacdf6514a6",
+      "parser_sha256": "bc6d9922ce90e458f3b4e318faa1e1d5b4ff7e448ce97816dae1bcdedace63f0",
+      "fetch": null
+    }
+  },
+  "cases": [
+    {
+      "id": "home-opening",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "home-services",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "home-work",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "home-process",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "home-closing",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "about-opening",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "about-principles",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "about-notebook",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "about-details",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "about-closing",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "contact-opening",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "contact-preparation",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "contact-brief",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "contact-questions",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "contact-followup",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "contact-closing",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "studio-welcome",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "season-note",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "service-navigation",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "home-heading-break",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "hero-study",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "practice-links",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "feature-note",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "launch-note",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "landing-note",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "capacity-note",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "interior-study",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "journal-study-alt",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "journal-study-title",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "related-work",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "social-reading",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "share-work",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "sharing-note",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "privacy-note",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "home-colophon",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "home-description",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "home-structured-data",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "about-trail",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "about-utility",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "inline-term",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "studio-margin",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "planning-margin",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "clear-words",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "useful-pause",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "reading-space",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "small-screen",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "flexible-system",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "steady-rhythm",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "simple-route",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "lasting-details",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "quiet-structure",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "honest-language",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "human-pace",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "finishing-note",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "notebook-detail",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "generated-style",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "unlabelled-study",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "empty-study",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "folded-note",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "saved-note",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "reserved-note",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "faint-note",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "filed-note",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "quiet-draft",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "lettering-study",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "studio-equation",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "structured-trail",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "about-bottom-trail",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "about-description",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "contact-trail",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "project-shortcuts",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "project-search",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "site-query",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "brief-menu",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "your-name",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "working-title",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "project-direction-website",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "project-direction-refresh",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "project-direction-strategy",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "project-notes",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "copy-check",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "brief-reference",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "brief-source",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "prepare-brief",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "prepare-brief-label",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "reset-brief",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "brief-noscript",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "brief-complete",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "brief-settings",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "contact-resources",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "preparation-answer",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "existing-answer",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "breadcrumb",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "studio-reading",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "studio-connection",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "contact-privacy",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "last-word",
+      "present": true,
+      "expected": "keep"
+    },
+    {
+      "id": "contact-description",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "home-skip-link",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "about-skip-link",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "contact-skip-link",
+      "present": false,
+      "expected": "omit"
+    },
+    {
+      "id": "compass-definition",
+      "present": true,
+      "expected": "keep"
+    }
+  ]
+}
