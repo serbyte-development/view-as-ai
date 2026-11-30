@@ -32,20 +32,20 @@ From the repository root:
 ```sh
 npm run build --workspace @serbyte/view-as-ai-calibration-site
 uv run python packages/calibration-site/studio/check.py
-uv run python packages/calibration-site/studio/check.py --capture packages/calibration-site/studio/study/baseline
+uv run python packages/calibration-site/studio/check.py --capture packages/calibration-site/studio/study/baseline-alderformdesign
 ```
 
 After GitHub triggers the deployment:
 
 ```sh
-uv run python packages/calibration-site/studio/check.py --origin https://view-as-ai.vercel.app
+uv run python packages/calibration-site/studio/check.py --origin https://www.alderformdesign.com
 ```
 
 The checker validates source phrase uniqueness, candidate selectors, external control references, parser presence, plain/complex button annotation, three-page indexability, canonical metadata, sitemap, robots permissions, internal links, fragments, assets, and exclusion of archived or private research from `dist/`. The deployed check requires the three HTML documents, robots file, and sitemap to match the local build exactly before running the same checks.
 
 `--capture DIRECTORY` writes each verified origin document, parser text, parser URL map, and a receipt with source hashes and parser version. Failed checks produce no new capture. The baseline directory is tracked for later comparisons and remains excluded from deployment.
 
-When replacing the domain, rebuild with the new canonical origin, update links outside this site, and capture a fresh baseline. Keep the old capture when comparing behavior across domain changes.
+The original Vercel-domain capture remains in `baseline/`. The custom-domain baseline is in `baseline-alderformdesign/`. When replacing the domain, rebuild with the new canonical origin, update links outside this site, and capture a fresh baseline without overwriting earlier evidence.
 
 ## Later native and search experiments
 

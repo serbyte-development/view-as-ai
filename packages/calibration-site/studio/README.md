@@ -26,8 +26,8 @@ the default build when `main` is pushed.
 
 `SITE_ORIGIN` is the single build-time origin setting for canonical links, Open Graph URLs,
 the WebSite structured-data URL, robots, and sitemap. It defaults to
-`https://view-as-ai.vercel.app`. When connecting the real domain, set `SITE_ORIGIN` to its HTTPS
-origin and rebuild. Internal links remain root-relative. The homepage email-sharing link uses
+`https://www.alderformdesign.com`. Override `SITE_ORIGIN` for a different study origin and rebuild.
+Internal links remain root-relative. The homepage email-sharing link uses
 the same origin setting. `config.ts` validates and owns that setting.
 
 ## Experimental boundaries

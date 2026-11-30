@@ -1,4 +1,4 @@
-const configuredOrigin = new URL(process.env.SITE_ORIGIN ?? "https://view-as-ai.vercel.app");
+const configuredOrigin = new URL(process.env.SITE_ORIGIN ?? "https://www.alderformdesign.com");
 if (
   !["https:", "http:"].includes(configuredOrigin.protocol) ||
   configuredOrigin.username ||
