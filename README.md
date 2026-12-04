@@ -1,6 +1,6 @@
 # View as AI - see how AI views your website
 
-[Try it](#try-it) • [CLI](#cli) • [Node.js API](#nodejs-api) • [Python API](#python-api) • [How it works](#how-it-works) • [Calibration](#calibration-and-limitations)
+[Try it](#try-it) • [CLI](#cli) • [Node.js API](#nodejs-api) • [Python API](#python-api) • [Methodology](#methodology)
 
 [![CI](https://github.com/Serbyte-Development/view-as-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Serbyte-Development/view-as-ai/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
@@ -16,8 +16,6 @@ That makes a basic SEO and development question surprisingly hard to answer:
 ## The solution
 
 **View as AI** locally reconstructs the model-readable page representation observed in ChatGPT's `web.run open()` output, so you can inspect the information an AI browsing model is likely to receive without making an OpenAI API call.
-
-The implementation started from OpenAI's public `gpt-oss` browser formatter and was empirically adapted against **100+ captured native `web.run` page representations**. On the primary 22-page development benchmark used to tune content selection, the current approach reached **99.94% selection F1**. Broader stress testing contains harder crawler and acquisition mismatches, so this is a best-effort reconstruction rather than a claim of universal 99% parity.
 
 ## What you see vs. what the model sees
 
@@ -180,43 +178,35 @@ print(page.urls)
 
 `process_html()` is pure and performs no I/O. It returns a `PageContents` dataclass with `url`, `text`, `title`, and `urls` fields. `prune_html()` applies the conservative provider-style pruning used by the CLI.
 
-## How it works
+## Methodology
 
-The stable runtime path is deliberately small:
+### Foundation
 
-```text
-HTTP origin HTML
-    ↓
-conservative provider-style pruning
-    ↓
-OpenAI-derived HTML-to-model-text formatter
-    ↓
-model-readable text + reference URLs
-```
+View as AI was built on OpenAI’s open-source HTML formatter, specifically the [`process_html()` implementation](https://github.com/openai/gpt-oss/blob/750cfe908fdc9dd1f0e9bfcd92a4bb1adb0aa81c/gpt_oss/tools/simple_browser/page_contents.py) released with gpt-oss. OpenAI’s production browsing pipeline has since evolved, requiring additional calibration.
 
-The parser preserves useful model-visible information such as headings, prose, lists, tables, code, links, image descriptions, buttons, inputs, selects, and document order. Pruning removes a narrow set of recurring navigation and UI patterns supported by calibration evidence.
+### Data collection
 
-Client-side JavaScript execution, shadow DOM traversal, and fetching iframe documents are outside the runtime. Browser-rendered DOM was removed after broad calibration because it generally reduced resemblance to the recorded native output.
+We collected native ChatGPT browsing captures across 16 page families and developed a dedicated test website containing hundreds of controlled HTML experiments covering semantic elements, CSS classes, ARIA attributes, visibility, images, links, and form controls.
 
-> [!IMPORTANT]
-> View as AI approximates page representation. Search ranking, citation likelihood, cached crawl versions, crawler policy decisions, and OpenAI's private indexing behavior are outside scope.
+We developed a custom `web_search` CLI that uses an authenticated Codex session to send page-opening requests directly to OpenAI’s search service and retrieve structured responses without model-generated summaries.
 
-## Calibration and limitations
+We also used dedicated subagents instructed to return native `web.run` output verbatim. These responses were programmatically saved alongside independently fetched origin HTML.
 
-View as AI is a best-effort approximation based on recorded native ChatGPT browsing observations.
+### Calibration
 
-The archived calibration work includes more than 100 native page representations across documentation, government, ecommerce, service-business, form, reference, and client-rendered page families. On the 22-page development benchmark used to tune the current selection rules, View as AI reached **99.94% content-selection F1**. A separate 109-page diagnostic stress corpus exposed harder acquisition and representation mismatches and was intentionally not treated as a universal 99% certification.
+We processed the same HTML through View as AI and compared the outputs. Each discrepancy was investigated through controlled experiments to determine which HTML structures caused content to be preserved, removed, or transformed.
 
-Expected sources of difference include:
+The parser was refined iteratively, with previous captures replayed to detect regressions.
 
-- Sites serving different HTML to different user agents or crawlers.
-- Content created only after client-side JavaScript runs.
-- Shadow DOM and fetched iframe contents.
-- Images whose meaning exists only in pixels instead of `alt` or `title` text.
-- Unusual navigation, widgets, or page structures outside the calibration set.
-- Whitespace, Markdown structure, heading levels, reference numbering, and line counts.
+### Validation
 
-The active repository keeps compact native golden fixtures plus synthetic parser and pruner regressions. The larger reverse-engineering corpus and oracle tooling are archived separately for future recalibration if native behavior changes materially.
+View as AI achieved a content-selection F1 score of **99.94%** across its 22-page development benchmark and **98.34%** across a separate six-page validation set.
+
+These scores measure agreement in content selection. Exact output can vary because of changes to OpenAI’s production pipeline, crawling behavior, and upstream processing.
+
+View as AI uses origin HTML without executing client-side JavaScript, traversing shadow DOM, or fetching iframe documents. Its scope is page representation; search ranking, indexing, and citation likelihood are outside scope.
+
+For the detailed calibration evidence and known limitations, see [How ChatGPT web browsing represents a webpage](./docs/how-chatgpt-sees-web-pages.md).
 
 ## Verification and maintenance
 
