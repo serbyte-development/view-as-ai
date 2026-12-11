@@ -1,8 +1,14 @@
 # view-as-ai
 
-Run View as AI from npm without installing Python, or call it directly from Node.js.
+Preview how ChatGPT reads a webpage from the command line or directly from Node.js.
+
+[npm](https://www.npmjs.com/package/view-as-ai) · [PyPI](https://pypi.org/project/view-as-ai/) · [Try it online](https://www.serbyte.net/tools/seo/view-as-ai) · [Source and methodology](https://github.com/serbyte-development/view-as-ai)
 
 ## Node.js API
+
+```sh
+npm install view-as-ai
+```
 
 ```js
 import { viewAsAI } from "view-as-ai";
@@ -20,7 +26,7 @@ and cache the matching binary on first use.
 
 ### Next.js on Vercel
 
-Use a normal Node.js Route Handler:
+Use a normal Node.js Route Handler. The example below assumes trusted input. For a public endpoint, enforce an HTTP(S)-only URL policy and protect against server-side request forgery, including DNS resolution and redirects, before passing a URL to the package.
 
 ```ts
 // app/api/view-as-ai/route.ts
