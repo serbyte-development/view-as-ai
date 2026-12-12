@@ -64,3 +64,12 @@ evidence. The site lives in `packages/calibration-site/` and renders TSX to stat
 `react-dom/server`, no hydration by default, and minimal explicit CSS. This keeps baseline HTML
 controlled while allowing both dense single-page fixtures and multi-page experiments for possible
 site-level trimming signals such as repeated navigation or shared boilerplate.
+
+## 2026-11-21 — Treat extraction rules as provider-specific and drift-prone
+
+Current ChatGPT retesting preserved `aria-label="Breadcrumb"` even though the September controlled
+capture omitted it; `class="breadcrumb"` still pruned. Cross-provider probes on the same diagnostic
+page also diverged sharply: Claude retained nearly all semantic/class pruning candidates and removed
+the HTML `hidden` case, while Gemini retained most candidates but removed SVG/MathML and sanitized
+many attributes. Keep View as AI's default runtime calibrated to current ChatGPT behavior. Any
+Claude or Gemini mode needs its own evidence and pruning policy instead of sharing ChatGPT rules.

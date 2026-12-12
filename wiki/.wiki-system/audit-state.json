@@ -1,8 +1,14 @@
 {
   "version": 1,
   "pages": {
+    "pages/calibration-site.md": {
+      "fingerprint": "sha256:32ffeeeec3c1d3fdc207d4f7fec6cc8a5fb9d4520f7151da0556090c80078aaf"
+    },
     "pages/parser-calibration.md": {
-      "fingerprint": "sha256:f150834e6ae882b0fa8ebe1c71c9b3fb4f6fcc866b7c443322765aefaa554116"
+      "fingerprint": "sha256:ee7508095707f53274594591d77faf677d4986d1ddaa1bc01d4478f843e72bab"
+    },
+    "pages/provider-extraction-behavior.md": {
+      "fingerprint": "sha256:67de79ec97101887795b2de3f29cfe67bdf90688c3dd5267a89ab82724aaecae"
     }
   }
 }

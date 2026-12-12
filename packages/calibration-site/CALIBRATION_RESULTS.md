@@ -71,7 +71,7 @@ all persisted successfully.
 - Original returned batch source: `capture/turn-1.md`.
 - The production checkpoint deployment contains 520 calibration IDs. Authoritative native evidence is preserved
   for 517 of them.
-- Current ledger state across all 535 IDs: 459 `verified`, 8 `mismatch`,
+- Ledger state at the September checkpoint across all 535 IDs: 459 `verified`, 8 `mismatch`,
   53 `follow-up`, 3 `blocked`, 1 `inconclusive`, and 11 `deferred`.
 - No default-deployment IDs remain in `deployed` state.
 - `SIZE-002` is blocked because repeated delegated native captures failed before an authoritative
@@ -85,6 +85,16 @@ campaign. The six remaining controlled mismatches are `SIZE-003`, `SIZE-004`, `S
 `SIZE-011`, `HTTP-007`, and `HTTP-019`; they represent native access/truncation behavior.
 Kitchen-sink link/image/iframe disagreements are marked `follow-up` and require isolated captures
 before additional runtime changes.
+
+## Current replay baseline
+
+November 2026 retesting preserved `aria-label="Breadcrumb"`. The current parser preserves it,
+so SEM-034 is a known historical mismatch against the September capture. Its original evidence
+remains unchanged. See `wiki/pages/provider-extraction-behavior.md` for the later observation.
+
+The ledger now contains 458 `verified` and 9 `mismatch` IDs; other status counts are unchanged.
+Behavioral replay: 447 matches, zero regressions, 3 scored known mismatches, 11 verified IDs
+without sentinels, and 74 skipped IDs. Truncation is deferred.
 
 ## TEXT
 
@@ -276,7 +286,7 @@ before additional runtime changes.
 | SEM-031 | verified | https://view-as-ai.vercel.app/kitchen-sink/ | present | present | yes | captures/2026-09-24-kitchen-sink-b815108-turn-1/ | 2026-09-24 @ b815108 | Both retain this semantic/ARIA treatment at the information level. |
 | SEM-032 | verified | https://view-as-ai.vercel.app/kitchen-sink/ | present | present | yes | captures/2026-09-24-kitchen-sink-b815108-turn-1/ | 2026-09-24 @ b815108 | Both retain this semantic/ARIA treatment at the information level. |
 | SEM-033 | verified | https://view-as-ai.vercel.app/kitchen-sink/ | present | present | yes | captures/2026-09-24-kitchen-sink-b815108-turn-1/ | 2026-09-24 @ b815108 | Both retain this semantic/ARIA treatment at the information level. |
-| SEM-034 | verified | https://view-as-ai.vercel.app/kitchen-sink/ | absent | absent | yes | captures/2026-09-24-kitchen-sink-b815108-turn-1/ | 2026-09-24 @ b815108 | Both omit this semantic/ARIA treatment. |
+| SEM-034 | mismatch | https://view-as-ai.vercel.app/kitchen-sink/ | absent | present | no | captures/2026-09-24-kitchen-sink-b815108-turn-1/ | 2026-09-24 @ b815108 | Historical capture omitted this breadcrumb. November retesting preserved the ARIA-label treatment; current parser intentionally keeps it. The original capture is unchanged. |
 | SEM-035 | verified | https://view-as-ai.vercel.app/kitchen-sink/ | absent | absent | yes | captures/2026-09-24-kitchen-sink-b815108-turn-1/ | 2026-09-24 @ b815108 | Both omit this semantic/ARIA treatment. |
 | SEM-036 | follow-up | https://view-as-ai.vercel.app/kitchen-sink/ | absent | present | no | captures/2026-09-24-kitchen-sink-b815108-turn-1/ | 2026-09-24 @ b815108 | Primary sentinel differs between native web and View as AI. Isolate breadcrumb wording-only behavior from the broader kitchen-sink link/reference omissions. |
 

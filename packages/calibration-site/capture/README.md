@@ -3,6 +3,10 @@
 Use this workflow for every authoritative comparison between native ChatGPT `web.run` and View as
 AI.
 
+The original controlled fixture routes are archived. The default production build now serves
+the Alder & Form indexing study. Follow `../archive/README.md` to restore a public fixture
+deployment before running a new controlled capture. Existing saved captures can be replayed
+without a deployment.
 
 For ordinary new deployments, push the validated commit to GitHub and let the linked Vercel project's
 Git integration deploy it.
@@ -118,7 +122,32 @@ This reruns the current parser against the saved `origin.html` and refreshes
 hashes before comparison. A failed initial parser render can be retried using the origin and
 metadata already saved by finalization.
 
-## 5. Record the finding
+## 5. Score the fixed corpus
+
+After a parser/pruner/fetch-policy change, replay the curated evidence paths from
+`CALIBRATION_RESULTS.md`:
+
+```bash
+npm run calibration:score --workspace @serbyte/view-as-ai-calibration-site
+```
+
+The scorer is read-only. It verifies saved origin/native hashes, reruns the current View as AI
+implementation against each saved origin, and compares native/current sentinel occurrence counts.
+It uses both body text and `PageContents.title` so title-channel cases are scored correctly.
+
+The command fails only when a ledger row marked `verified` regresses. A ledger `mismatch` that
+starts matching is reported as an improvement rather than a failure.
+
+The following are intentionally outside the score:
+
+- `follow-up`, `blocked`, `deferred`, and `inconclusive` rows;
+- truncation cases currently deferred from implementation;
+- live-fetch-only behavior such as cross-origin redirect policy;
+- verified cases with no sentinel by design.
+
+Use `--json` for machine-readable output and `--verbose` to list unscored no-sentinel cases.
+
+## 6. Record the finding
 
 Update the applicable rows in `CALIBRATION_RESULTS.md`:
 
@@ -133,7 +162,7 @@ Update the applicable rows in `CALIBRATION_RESULTS.md`:
 Use `verified` only when the native capture is understood. Use `mismatch`, `follow-up`, or
 `inconclusive` when the evidence requires more work.
 
-## 6. Validate
+## 7. Validate
 
 ```bash
 npm run check:calibration
@@ -141,4 +170,5 @@ npm run check:calibration
 
 The plan defines the experiment. The raw native capture records what ChatGPT saw. The saved origin
 records what was publicly served. The comparison script measures the current View as AI parser
-against those fixed inputs. The results ledger records the conclusion.
+against those fixed inputs. The behavioral scorer catches regressions across the curated corpus.
+The results ledger records the conclusion.

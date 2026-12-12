@@ -21,8 +21,8 @@ Keep implementation direct and stable. Prefer practical maintenance fixes over n
 - Direct HTTP origin HTML is the runtime input. JavaScript rendering was removed after broad calibration showed it usually moved output farther from native `web.run`.
 - OpenAI formatter code is copied into this repository and becomes locally owned code. Avoid taking dependency on full `gpt-oss` package.
 - Prefer keeping uncertain content over aggressive deletion. Pruning rules must remain generic and conservative.
-- Large calibration/oracle evidence is intentionally not part of the active repository. Keep durable findings summarized in the maintained wiki and regression fixtures.
-- Controlled native-browser experiments belong on the public calibration site at `https://view-as-ai.vercel.app/`; localhost fixtures alone cannot establish remote `web.run` behavior.
+- The archived calibration corpus and replay tooling remain in `packages/calibration-site/`, outside the distributed runtime. Keep durable findings summarized in the wiki and regression fixtures.
+- The current public study is the three-page Alder & Form site at `https://www.alderformdesign.com`. The original fixture site can be rebuilt and deliberately redeployed for controlled native experiments. Localhost fixtures alone cannot establish remote `web.run` behavior.
 
 Read [Parser Calibration](parser-calibration.md) for source lineage and regression boundaries.
 Read [Calibration Site](calibration-site.md) for the public fixture environment and its testing role.

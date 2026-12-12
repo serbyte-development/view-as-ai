@@ -1,7 +1,10 @@
 ---
-summary: "Public calibration site used to expose controlled HTML fixtures to native AI web browsing systems and compare their output with View as AI."
+summary: "Alder & Form indexing study, archived controlled fixtures, and native extraction calibration workflow."
 paths:
   - packages/calibration-site/src/
+  - packages/calibration-site/studio/
+  - packages/calibration-site/archive/
+  - packages/calibration-site/scripts/build.mjs
   - packages/calibration-site/package.json
   - packages/calibration-site/tsconfig.json
   - packages/calibration-site/biome.json
@@ -11,32 +14,45 @@ paths:
 
 ## Purpose
 
-View as AI has a dedicated public test site at:
+Since November 29, 2026, the default deployment serves the three-page fictional Alder & Form
+design studio. Its configured canonical origin is `https://www.alderformdesign.com`. The public
+pages `/`, `/about/`, and `/contact/` contain natural probe phrases for separate direct extraction
+and indexed search retrieval experiments. See `packages/calibration-site/studio/README.md` and
+`studio/study/README.md` for the study design and frozen local baselines.
 
-`https://view-as-ai.vercel.app/`
+The original controlled fixture site at `https://view-as-ai.vercel.app/` is archived. Its source,
+capture bundles, plans, and results remain in the repository. Old fixture URLs are no longer
+served by the default build. Use `npm run build:archive --workspace @serbyte/view-as-ai-calibration-site`
+to rebuild the static fixtures locally and `archive/README.md` for restoring a public fixture
+deployment. Native browsing experiments require reachable public URLs.
 
-The site exists so controlled fixture pages can be fetched by native AI browsing systems such as
-ChatGPT `web.run`. Localhost-only fixtures are useful for parser regressions, but they cannot answer
-how a remote browsing system actually fetches, interprets, or trims a page.
+Archived focused diagnostic routes:
 
-The calibration site should therefore be treated as the public experimental surface for future
-behavioral tests.
+- `/experiments/breadcrumb-context/` isolates breadcrumb child structure and semantic signals.
+- `/experiments/claude-pruning/` exposes uniquely named markers for known ChatGPT pruning signals
+  plus keep controls, making cross-provider extraction differences easy to inspect.
+
+The Claude pruning page keeps each case title outside the candidate subtree and the
+`CLAUDE_*` marker inside it. Missing marker means the provider removed or transformed the tested
+subtree while the surrounding case label can still identify the treatment.
 
 ## Architecture
 
-The site lives in `packages/calibration-site/` and is intentionally simpler than a production web
-application:
+Both site builds live in `packages/calibration-site/` and use static origin HTML:
 
 - React and TypeScript/TSX are used for maintainable fixture authoring.
 - `react-dom/server` and `renderToStaticMarkup()` generate origin HTML.
-- A small `tsx` build script writes static files directly to `dist/`.
-- There is no hydration or client JavaScript unless a fixture explicitly tests JavaScript behavior.
+- The default `scripts/build.mjs` compiles and runs `studio/build.tsx`; the archived build uses `scripts/build-calibration.mjs`. Both write static files to `dist/`.
+- There is no hydration. The studio includes a small script for local user interactions; archived fixtures use client JavaScript only when explicitly testing it.
 - CSS used to test visibility or layout behavior should be explicit and minimal.
 - Vercel serves the generated `dist/` directory as the public site.
 
 Avoid adding framework behavior that would become an uncontrolled variable in baseline tests.
 
 ## Calibration Model
+
+The following model describes the archived controlled fixture campaign. The current studio
+study uses natural unique phrases and visible controls across three related pages.
 
 The main fixture can test many DOM-level behaviors on one page, but a single page cannot answer
 every extraction question. Site-level behavior may depend on repeated navigation, shared
@@ -55,6 +71,11 @@ questions that genuinely depend on site-wide recurrence or deployment state.
 
 When a native behavior is established from this public site, preserve the smallest useful evidence
 in the active regression suite and summarize durable findings in the wiki.
+
+Manual Claude and Gemini captures from the pruning diagnostic are currently summarized in
+[Provider Extraction Behavior](provider-extraction-behavior.md). They are useful provider evidence
+but are not part of the ChatGPT calibration scorer. Re-run them before implementing a dedicated
+provider mode because provider extraction can drift independently.
 
 For text-faithful native ChatGPT captures, follow
 `packages/calibration-site/capture/code-mode-prompt.md`. That procedure keeps the live OpenAI-side
@@ -89,7 +110,8 @@ Use a unique query marker when opening a fixture so the request can be found una
 runtime logs. The query value itself is calibration-neutral unless the test is specifically about
 URLs or query strings.
 
-For example, open this URL through native ChatGPT `web.run`:
+For example, after restoring the archived fixture deployment, open a unique marked URL through
+native ChatGPT `web.run` (adjust the host to the actual deployment):
 
 ```text
 https://view-as-ai.vercel.app/baseline/?telemetry_probe=native-2026-09-28-01
