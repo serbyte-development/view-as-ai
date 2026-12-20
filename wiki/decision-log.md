@@ -73,3 +73,20 @@ page also diverged sharply: Claude retained nearly all semantic/class pruning ca
 the HTML `hidden` case, while Gemini retained most candidates but removed SVG/MathML and sanitized
 many attributes. Keep View as AI's default runtime calibrated to current ChatGPT behavior. Any
 Claude or Gemini mode needs its own evidence and pruning policy instead of sharing ChatGPT rules.
+
+## 2026-12-12 — Native TypeScript Node runtime
+
+Replace the npm subprocess and downloaded executable with a synchronous HTML parser and native
+Node HTTP/CLI implementation. Select htmlparser2 for tolerant tree construction, direct traversal
+for the provider-specific pruning, and a dedicated formatter for the model-facing output contract.
+TypeScript 7 is a build-time dependency only. Maintain the Python implementation independently
+and enforce behavioral equivalence against the shared historical calibration corpus.
+
+## 2026-12-12: Keep the Node runtime focused on static pages
+
+The Node package serves two closely related uses: previewing model-readable page content and
+converting public webpages or supplied HTML into Markdown-like text. Keep native fetch with
+redirects, timeout and cancellation; sessions, login automation, cookie jars and custom proxies
+are outside this scope. Preserve calibrated extraction behavior while removing subprocess-era
+output buffering and broad IP-address scheme guessing. Localhost retains its HTTP shorthand;
+other HTTP servers can provide an explicit scheme.

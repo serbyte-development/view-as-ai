@@ -2,7 +2,8 @@
 
 ## OpenAI gpt-oss formatter
 
-`src/view_as_ai/parser.py` includes adapted functions from OpenAI's public
+`src/view_as_ai/parser.py` and the TypeScript port in `packages/npm/src/parser.ts`
+include adapted functions from OpenAI's public
 `gpt_oss/tools/simple_browser/page_contents.py`.
 
 - Repository: https://github.com/openai/gpt-oss
@@ -17,7 +18,8 @@ formatter functions it uses, with its own small CLI and regression tests.
 ## Installed dependencies
 
 `html2text` is distributed under GPLv3; `lxml` uses BSD-style licensing;
-`httpx` uses BSD-3-Clause. Dependency licenses remain part of their respective
+`httpx` uses BSD-3-Clause. The npm runtime uses `htmlparser2` (MIT) and `domhandler`
+(BSD-2-Clause). Dependency licenses remain part of their respective
 distributions. Review combined distribution licensing before publishing a release.
 
 ## Standalone executable build

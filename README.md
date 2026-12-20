@@ -108,9 +108,20 @@ console.log(page.text);
 
 `viewAsAI()` accepts a URL or an explicit local HTML file path and returns a promise resolving to `{ url, title, text, urls }`.
 
-The npm package requires Node.js 20+ and downloads the matching, checksum-verified standalone executable. TypeScript declarations are included. Python is not required.
+Parse HTML you already have without fetching a page:
 
-See the [npm package documentation](https://www.npmjs.com/package/view-as-ai#nodejs-api) for Next.js and Vercel integration, CLI usage, and supported platforms.
+```ts
+import { parseHtml } from "view-as-ai";
+
+const { text } = parseHtml(html, {
+  baseUrl: "https://example.com",
+  markdownLinks: true,
+});
+```
+
+`parseHtml()` is synchronous and returns the same result structure. The npm package requires Node.js 20.19+ and runs entirely in JavaScript. It includes TypeScript declarations and requires no Python installation or standalone executable.
+
+The [v2 migration guide](https://github.com/serbyte-development/view-as-ai/blob/v2.0.0/packages/npm/README.md#migrating-from-v1-to-v2) covers the removed binary helpers and options. See the [npm documentation](https://www.npmjs.com/package/view-as-ai#nodejs-api) for Next.js and Vercel integration, CLI usage, and supported platforms.
 
 ## Python API
 
@@ -135,7 +146,7 @@ Requires Python 3.11+. The package also exposes the `view-as-ai` command and `py
 
 View as AI fetches the original HTML, removes selected boilerplate, and converts the remaining document into model-readable text.
 
-The formatter is based on OpenAI's public [`process_html()` implementation in gpt-oss](https://github.com/openai/gpt-oss/blob/750cfe908fdc9dd1f0e9bfcd92a4bb1adb0aa81c/gpt_oss/tools/simple_browser/page_contents.py). Since OpenAI's production browsing pipeline has evolved, we calibrated the parser against 109 native ChatGPT browsing captures across 16 page families, including controlled HTML experiments.
+The formatter is based on OpenAI's public [`process_html()` implementation in gpt-oss](https://github.com/openai/gpt-oss/blob/750cfe908fdc9dd1f0e9bfcd92a4bb1adb0aa81c/gpt_oss/tools/simple_browser/page_contents.py). Since OpenAI's production browsing pipeline has evolved, we calibrated the parser against 109 native ChatGPT browsing captures across 16 page families, including controlled HTML experiments. The Python and TypeScript implementations share the saved calibration evidence and equivalent behavioral regression tests.
 
 For each comparison, we saved the native page representation and independently fetched the source HTML. We processed that HTML with View as AI, investigated differences in content selection and formatting, and replayed earlier captures to check for regressions.
 
@@ -168,6 +179,16 @@ uv run ruff check src tests
 uv run ruff format --check src tests
 uv build
 ```
+
+For the Node.js package:
+
+```sh
+npm ci
+npm run check:npm
+npm run check:parity --workspace view-as-ai
+```
+
+The parity check uses the development Python environment to compare both implementations against saved origin HTML and native browsing captures.
 
 The original formatter attribution and third-party license notices are preserved in [THIRD_PARTY_NOTICES.md](https://github.com/serbyte-development/view-as-ai/blob/main/THIRD_PARTY_NOTICES.md) and [licenses/](https://github.com/serbyte-development/view-as-ai/tree/main/licenses/).
 

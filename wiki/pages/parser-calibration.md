@@ -2,6 +2,7 @@
 summary: "ChatGPT web.run formatter lineage, native evidence, regression workflow, and boundaries that govern parity changes."
 paths:
   - src/view_as_ai/
+  - packages/npm/src/
   - tests/
   - pyproject.toml
   - packages/calibration-site/CALIBRATION_RESULTS.md
@@ -46,6 +47,14 @@ deferred, and follow-up/blocked/deferred/inconclusive rows are not scored.
 
 If native behavior changes enough to matter, reproduce the mismatch against
 current native output and add the smallest generic fix.
+
+For changes to the native Node package, also run
+`npm run check:parity --workspace view-as-ai`. This replays the same saved corpus against both
+implementations and checks the six golden fixtures. See [Native Node.js runtime](node-runtime.md).
+
+The XHTML fixture contains `href="#"`. Python versions before 3.14 drop that final `#`
+during URL resolution. The Python parser preserves explicit empty fragments so the URL
+comparison stays strict across supported versions and matches Node.
 
 ## Findings that affect implementation
 

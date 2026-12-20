@@ -66,5 +66,13 @@ jobs:
           node-version: ${{ matrix.node-version }}
           package-manager-cache: false
       - run: npm ci
+      - run: test -x node_modules/.bin/view-as-ai
       - run: npm run check:npm
+      - run: test "$(printf '<h1>Ready</h1>' | node_modules/.bin/view-as-ai - --format text)" = "# Ready"
       - run: npm pack --workspace view-as-ai --dry-run
+      - uses: astral-sh/setup-uv@v10.2.0
+        if: matrix.node-version == 24
+      - run: uv sync --locked --group dev --python 3.13
+        if: matrix.node-version == 24
+      - run: npm run check:parity --workspace view-as-ai
+        if: matrix.node-version == 24

@@ -123,6 +123,14 @@ def replace_node_with_text(node: lxml.html.HtmlElement, text: str) -> None:
     parent.remove(node)
 
 
+def _resolve_url(base: str, target: str) -> str:
+    resolved = urljoin(base, target)
+    # Python before 3.14 discards explicit empty fragments such as href="#".
+    if target.endswith("#") and "#" not in resolved:
+        return resolved + "#"
+    return resolved
+
+
 def replace_references(root: lxml.html.HtmlElement, cur_url: str, base_url: str) -> dict[str, str]:
     """Replace links, standalone images and iframe sources in document order."""
     cur_domain = get_domain(cur_url)
@@ -143,7 +151,7 @@ def replace_references(root: lxml.html.HtmlElement, cur_url: str, base_url: str)
                 node.drop_tag()
                 continue
             try:
-                link = urljoin(base_url, link)
+                link = _resolve_url(base_url, link)
                 domain = get_domain(link)
                 scheme = urlparse(link).scheme
                 if scheme not in ("http", "https"):
@@ -199,7 +207,7 @@ def replace_references(root: lxml.html.HtmlElement, cur_url: str, base_url: str)
             label = f"Image: {image_label}"
         src = node.get("src", "")
         try:
-            target = urljoin(base_url, src)
+            target = _resolve_url(base_url, src)
             domain = get_domain(target)
             valid = bool(src and domain) and urlparse(target).scheme in ("http", "https")
         except ValueError:
@@ -311,7 +319,7 @@ def process_html(html: str, url: str, title: str | None = None) -> PageContents:
 
     base = root.find(".//base[@href]")
     try:
-        base_url = urljoin(url, base.get("href")) if base is not None else url
+        base_url = _resolve_url(url, base.get("href")) if base is not None else url
         if urlparse(base_url).scheme not in ("http", "https"):
             base_url = url
     except ValueError:

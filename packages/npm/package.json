@@ -1,15 +1,15 @@
 {
   "name": "view-as-ai",
-  "version": "1.0.6",
+  "version": "2.0.0",
   "description": "Preview local or deployed websites as AI web browsers and LLM agents see them",
   "license": "GPL-3.0-or-later",
   "type": "module",
-  "main": "./lib/index.js",
-  "types": "./index.d.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./index.d.ts",
-      "import": "./lib/index.js"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
   "bin": {
@@ -17,20 +17,20 @@
   },
   "files": [
     "bin",
-    "lib",
-    "scripts",
-    "test",
-    "index.d.ts",
+    "dist",
+    "src",
+    "tsconfig.json",
+    "scripts/copy-notices.mjs",
     "README.md"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "scripts": {
-    "check:release": "node scripts/verify-release.mjs",
     "check:version": "node scripts/check-version.mjs",
-    "postinstall": "node scripts/install-binary.mjs",
-    "test": "node --test",
+    "check:parity": "npm run build && node scripts/check-parity.mjs --strict-archive",
+    "build": "tsc -p tsconfig.json && node scripts/copy-notices.mjs",
+    "test": "npm run build && node --test",
     "prepack": "npm run check:version && npm test"
   },
   "repository": {
@@ -54,5 +54,13 @@
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "dependencies": {
+    "domhandler": "6.0.1",
+    "htmlparser2": "12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "typescript": "7.0.2"
   }
 }

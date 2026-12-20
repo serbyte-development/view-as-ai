@@ -5,5 +5,6 @@
 - [Project Overview](./pages/project-overview.md) — Startup context for View as AI: product goal, empirical calibration model, engineering posture, and global invariants.
 - [Calibration Site](./pages/calibration-site.md) — Alder & Form indexing study, archived controlled fixtures, and native extraction calibration workflow.
 - [Engineering Approach](./pages/engineering-approach.md) — Project-wide coding rules: direct implementation, minimal abstraction, evidence before architecture, and proportional verification.
+- [Native Node.js runtime](./pages/node-runtime.md) — Native TypeScript npm runtime architecture, dependency selection, API contracts, distribution, and Python parity gates.
 - [Parser Calibration](./pages/parser-calibration.md) — ChatGPT web.run formatter lineage, native evidence, regression workflow, and boundaries that govern parity changes.
 - [Provider Extraction Behavior](./pages/provider-extraction-behavior.md) — Observed extraction and pruning differences across ChatGPT web.run, Claude URL crawl, and Gemini URL view.

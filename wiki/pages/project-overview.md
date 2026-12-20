@@ -12,6 +12,9 @@ The stable runtime path is direct HTTP origin HTML, conservative provider-style 
 
 OpenAI's public `gpt-oss` `process_html()` implementation is the formatter lineage. The copied formatter is locally owned and intentionally small.
 
+The Python package and native TypeScript npm package implement the same runtime pipeline. See
+[Native Node.js runtime](node-runtime.md) for the Node API, dependency choices, and parity checks.
+
 ## Engineering Approach
 
 Keep implementation direct and stable. Prefer practical maintenance fixes over new reverse-engineering work. See [Engineering Approach](engineering-approach.md).

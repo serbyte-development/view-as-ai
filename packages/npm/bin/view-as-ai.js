@@ -1,11 +1,9 @@
 #!/usr/bin/env node
 
-import { main } from "../lib/launcher.js";
+import { main } from "../dist/cli.js";
 
-try {
-  process.exitCode = await main(process.argv.slice(2));
-} catch (error) {
-  const message = error instanceof Error ? error.message : String(error);
-  console.error(`view-as-ai: ${message}`);
-  process.exitCode = 1;
-}
+process.stdout.on("error", (error) => {
+  if (error.code === "EPIPE") process.exitCode = 0;
+  else throw error;
+});
+process.exitCode = await main();

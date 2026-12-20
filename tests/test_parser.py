@@ -59,6 +59,18 @@ def test_duplicate_relative_external_and_fragment_links():
     assert page.text == "【0†Buy】 【0†Again】 【1†FAQ】 【2†More†elsewhere.test】"
 
 
+def test_explicit_empty_fragments_survive_url_resolution():
+    page = process_html(
+        '<a href="#">Top</a><a href="next#">Next</a><a href="next">Plain</a>',
+        URL + "#old",
+    )
+    assert page.urls == {
+        "0": URL + "#",
+        "1": "https://example.test/docs/next#",
+        "2": "https://example.test/docs/next",
+    }
+
+
 def test_empty_href_keeps_anchor_text_without_creating_reference():
     page = process_html('<a href="">Current label</a><a>No href label</a>', URL)
     assert page.text == "Current label No href label"
